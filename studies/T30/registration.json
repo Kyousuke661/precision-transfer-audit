@@ -1,0 +1,16 @@
+{
+  "sample_size": 40,
+  "development_seeds": ["d3000001","d3000002","d3000003"],
+  "strata": {"S1_low_gap":[4,6,8],"S2_bf16_edge":[10,12],"S3_mid_gap":[14,16,20],"S4_high_gap":[24,30]},
+  "inclusion": "Ten machines per gap stratum cover the precision transitions at the README target resolution. Retain every machine including ties, harm, divergence and unmatched controls. No archive or prior task instances.",
+  "generator": "SHA256 of canonical JSON array seeds independent Python Random streams by stratum/index and shuffle. Uniform S in 4/6/8, L in 32/48/64, rho in 1.5/2/2.5 and within-stratum gap. Three distinct nonidentity permutations, redraw triple only if all fix s0. First symbol moves s0, remaining symbols iid uniform.",
+  "leakage_check": "Reject numeric development seed aliases, any fp or auto_fp collision within batch or against all development machines before writing. No replacements. Explicit development mode only for listed seeds.",
+  "failure_rule": "Every step must have finite intermediates and a unique correct maximum. Labels use E free running with only aggregate roundtrip. Retain first failure and all subsequent steps.",
+  "primary": "Count only paired fixed and free E0 EB C0 CB = 0111. Support iff N_J1 > 0 regardless of J2. No significance filter or universal claim.",
+  "predictor": "Empirical only. From t=2 add uniform mixed-history leakage to prior error, snap at 2^(-p-1), otherwise floor at 2^-p, amplify by rho. Require peak pre-amplification error < 1/rho.",
+  "baselines": "B1 repeats float64 proxy, B2 gamma > p ln(2), B3 2q/(1+q) <= 2^(-p-1) for q=(L-1)exp(-gamma). Secondary paired tables only, Holm-Bonferroni in T03.",
+  "controls": "SHA256 keyed by machine ID, mode, strategy and step. Random active Gaussian direction up to 128 draws abs cosine <= .25, actual <= .26. Opposite cosine <= -.99. Both norm tolerance .01. Continuous .75 displacement cosine >= .99 strictly between and off grid. Unmatched steps use identity. Require positive effective and zero unmatched steps in every eligible mode on the same machine per strategy.",
+  "interpretation": "Only qualified paired recovery challenges grid or direction necessity on that machine and scope. No eligibility or no identifiable pairs is inconclusive. No recovery does not prove exclusivity.",
+  "follow_up": {"J1":"paired controls then T04 and compute T05","J2":"swap address weights at first discordance with value history held","J3":"preregister longer horizons","J4":"vary slope versus leakage","J5a":"common predecessor E identity vs B","J5b":"same aggregate C basin exit after B","J5c":"vary C basin width and check B rescue","E_harm":"also apply J5a to E harm in J5b/c","false_negative":"hold aggregate vary slope, hold routing vary tail mass","false_positive":"J2 address swap, hold routing vary state concentration"},
+  "limits": "Preserve T01 initial defect discrepancy and nonfinite cases, T02 native ceiling, zero irrelevant shift, MLP divergence and ties, softmax ties, score failure and threshold deviations. No calibration. Natural weights, T04 and compute T05 required before extrapolation."
+}
